@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container my-5">
+    <!-- Заголовок страницы из Figma -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="display-5 fw-bold">Название проекта</h1>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            
+            <!-- Основной слайдер (Большие фото) -->
+            <div class="slider-main shadow-sm rounded overflow-hidden">
+                {% for item in slides %}
+                <div class="slider-item">
+                    <!-- Ссылка для Fancybox галереи -->
+                    <a href="{{ item.image.url }}" 
+                       data-fancybox="gallery" 
+                       data-caption="{{ item.title }}">
+                        <img src="{{ item.image.url }}" 
+                             alt="{{ item.title }}" 
+                             class="img-fluid w-100">
+                    </a>
+                </div>
+                {% empty %}
+                <p class="text-center">Слайды еще не добавлены в админке.</p>
+                {% endfor %}
+            </div>
+
+            <!-- Слайдер навигации (Миниатюры) -->
+            <div class="slider-nav mt-3">
+                {% for item in slides %}
+                <div class="px-2">
+                    <div class="ratio ratio-16x9">
+                        <img src="{{ item.image.url }}" 
+                             alt="thumbnail" 
+                             class="img-thumbnail cursor-pointer">
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

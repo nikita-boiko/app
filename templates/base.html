@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Django Slider Project{% endblock %}</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net" rel="stylesheet">
+    
+    <!-- Slick Slider CSS -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net"/>
+    <!-- Fancybox CSS (для полноэкранного режима) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net"/>
+    
+    <!-- Ваши кастомные стили -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="/">SliderApp</a>
+        </div>
+    </nav>
+
+    <main>
+        {% block content %}
+        <!-- Здесь будет содержимое из index.html -->
+        {% endblock %}
+    </main>
+
+    <footer class="py-4 bg-light mt-auto">
+        <div class="container text-center">
+            <span class="text-muted">© 2024 Тестовое задание</span>
+        </div>
+    </footer>
+
+    <!-- JS: Сначала jQuery, потом Slick, потом Fancybox и Bootstrap -->
+    <script src="https://code.jquery.com"></script>
+    <script src="https://cdn.jsdelivr.net"></script>
+    <script src="https://cdn.jsdelivr.net"></script>
+    <script src="https://cdn.jsdelivr.net"></script>
+    
+    <!-- Ваш файл инициализации -->
+    <script src="{% static 'js/main.js' %}"></script>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
